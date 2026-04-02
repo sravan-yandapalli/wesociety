@@ -1,26 +1,60 @@
+/* Import Tailwind CSS v4 */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Define your custom theme here. 
+  By naming them --color-*, Tailwind automatically generates all the 
+  necessary utility classes (e.g., bg-we-purple, text-we-gold, border-we-gold).
+*/
+@theme {
+  /* WE Society Purple Palette */
+  --color-we-purple-main: #3A0B48;
+  --color-we-purple-light: #5D1970;
+  --color-we-purple-dark: #20042A;
+
+  /* WE Society Premium Gold Palette */
+  --color-we-gold-main: #D4AF37;
+  --color-we-gold-light: #FBE18D;
+  --color-we-gold-dark: #997A15;
+
+  /* Default Light Mode Base Colors */
+  --color-background: #ffffff;
+  --color-foreground: var(--color-we-purple-dark);
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Base styling and Dark Mode support */
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background: #1A0524; /* Deep, dark purple background */
+      --color-foreground: var(--color-we-gold-light); /* Readable light gold text */
+    }
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    @apply transition-colors duration-300;
+  }
+
+  /* Automatically apply brand colors to all standard headings */
+  h1, h2, h3, h4, h5, h6 {
+     @apply font-serif text-we-purple-main dark:text-we-gold-main font-semibold;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom Utilities 
+  In v4, you use the @utility directive to create custom classes that 
+  work with Tailwind modifiers like hover: or md: automatically.
+*/
+@utility bg-we-gradient {
+  background: linear-gradient(135deg, var(--color-we-purple-dark) 0%, var(--color-we-purple-main) 100%);
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(to right, var(--color-we-gold-light), var(--color-we-gold-main));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
